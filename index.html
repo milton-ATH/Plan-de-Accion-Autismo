@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Acción: Inclusión TEA e IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f4f0;
+            color: #1a3020;
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card.active {
+            border-left: 8px solid #059669;
+            background-color: #ffffff;
+        }
+        .step-number {
+            background-color: #10b981;
+            color: white;
+        }
+        .completed {
+            background-color: #d1fae5;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .day-badge {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <span class="day-badge text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-widest">Guía de Práctica Docente</span>
+            <h1 class="text-4xl font-bold mt-4 text-emerald-900">Plan de Acción: 7 Días de Inclusión</h1>
+            <p class="text-emerald-700 mt-2">Del papel a la práctica: Implementa IA y Diferenciación en tu salón hoy mismo.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Sidebar: Progress Tracker -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-emerald-100">
+                    <h3 class="font-bold text-lg mb-4">Tu Progreso Semanal</h3>
+                    <div class="space-y-4" id="progress-list">
+                        <!-- Progress steps dynamically updated -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full border-2 border-emerald-500 flex items-center justify-center text-xs font-bold" id="p-1">1</div>
+                            <span class="text-sm font-medium">Diagnóstico Sensorial</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full border-2 border-emerald-200 flex items-center justify-center text-xs font-bold" id="p-2">2</div>
+                            <span class="text-sm font-medium text-gray-400">Adaptación de Contenido</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full border-2 border-emerald-200 flex items-center justify-center text-xs font-bold" id="p-3">3</div>
+                            <span class="text-sm font-medium text-gray-400">Creación de Apoyos IA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-900 text-white p-6 rounded-3xl shadow-lg">
+                    <h4 class="font-bold mb-2">🌿 Nota del Mentor</h4>
+                    <p class="text-xs text-emerald-100 leading-relaxed">
+                        "No intentes cambiar todo a la vez. Elige un solo estudiante y aplica un pequeño cambio cada día. La consistencia es la clave de la neurodiversidad."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Content: Action Steps -->
+            <div class="lg:col-span-2 space-y-6" id="action-container">
+                
+                <!-- Day 1 Card -->
+                <div id="day-1" class="step-card active p-8 rounded-3xl shadow-md bg-white">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-emerald-600 font-bold uppercase text-xs tracking-tighter">Día 1: Observación</span>
+                            <h2 class="text-2xl font-bold mt-1">Mapa Sensorial del Salón</h2>
+                        </div>
+                        <div class="step-number w-10 h-10 rounded-full flex items-center justify-center font-bold">1</div>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                        **Misión:** Camina por tu salón y detecta 3 fuentes de distracción sensorial (luces, ruidos, texturas). Anota cómo afectan a tu estudiante con TEA.
+                    </p>
+
+                    <div class="space-y-3 mb-8">
+                        <label class="flex items-center gap-3 p-3 bg-emerald-50 rounded-xl cursor-pointer hover:bg-emerald-100 transition-colors">
+                            <input type="checkbox" class="w-5 h-5 accent-emerald-600" onchange="checkStep(1, 0)">
+                            <span class="text-sm font-medium">Identificar ruidos constantes (ej. aire acondicionado)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-emerald-50 rounded-xl cursor-pointer hover:bg-emerald-100 transition-colors">
+                            <input type="checkbox" class="w-5 h-5 accent-emerald-600" onchange="checkStep(1, 1)">
+                            <span class="text-sm font-medium">Verificar intensidad de luces fluorescentes</span>
+                        </label>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase mb-2">Bitácora de Práctica</p>
+                        <textarea placeholder="¿Qué notaste hoy?" class="w-full bg-transparent border-none focus:ring-0 text-sm placeholder-gray-300 resize-none h-20"></textarea>
+                    </div>
+                    
+                    <button onclick="nextDay(2)" class="mt-6 w-full py-4 bg-emerald-600 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-colors">Completar y Pasar al Día 2</button>
+                </div>
+
+                <!-- Day 2 Card (Hidden) -->
+                <div id="day-2" class="step-card hidden p-8 rounded-3xl shadow-md bg-white border-l-8 border-emerald-500">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-emerald-600 font-bold uppercase text-xs tracking-tighter">Día 2: Tecnología</span>
+                            <h2 class="text-2xl font-bold mt-1">Tu Primer Prompt de Inclusión</h2>
+                        </div>
+                        <div class="step-number w-10 h-10 rounded-full flex items-center justify-center font-bold">2</div>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                        **Misión:** Toma un plan de lección que ya tengas. Pídele a la IA que lo adapte para un nivel cognitivo específico manteniendo el estándar del DEPR.
+                    </p>
+
+                    <div class="bg-black/5 p-4 rounded-xl font-mono text-xs text-emerald-900 mb-6 leading-loose">
+                        "Actúa como consultor de educación especial en Puerto Rico. Toma este tema [TEMA] y divídelo en 3 pasos visuales para un estudiante que prefiere aprender con imágenes."
+                    </div>
+
+                    <div class="space-y-3 mb-8">
+                        <label class="flex items-center gap-3 p-3 bg-emerald-50 rounded-xl">
+                            <input type="checkbox" class="w-5 h-5 accent-emerald-600" onchange="checkStep(2, 0)">
+                            <span class="text-sm font-medium">Generar el contenido simplificado</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-emerald-50 rounded-xl">
+                            <input type="checkbox" class="w-5 h-5 accent-emerald-600" onchange="checkStep(2, 1)">
+                            <span class="text-sm font-medium">Validar que cumpla con el objetivo del PEI</span>
+                        </label>
+                    </div>
+
+                    <button onclick="nextDay(3)" class="mt-6 w-full py-4 bg-emerald-600 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-colors">Pasar al Día 3</button>
+                </div>
+
+                <!-- Day 3 Card (Hidden) -->
+                <div id="day-3" class="step-card hidden p-8 rounded-3xl shadow-md bg-white border-l-8 border-emerald-500">
+                    <div class="text-center py-10">
+                        <div class="text-6xl mb-4">🌟</div>
+                        <h2 class="text-2xl font-bold mb-2">¡Camino a la Maestría!</h2>
+                        <p class="text-gray-600 mb-6">Has completado los fundamentos. El resto del plan se desbloquea tras aplicar las primeras dos misiones en clase.</p>
+                        <div class="flex justify-center gap-4">
+                            <button onclick="resetPlan()" class="px-6 py-2 border-2 border-emerald-600 text-emerald-600 rounded-full font-bold text-sm">Reiniciar Plan</button>
+                            <button class="px-6 py-2 bg-emerald-600 text-white rounded-full font-bold text-sm shadow-lg">Descargar Guía PDF</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Practical Experiment Generator -->
+        <section class="mt-16 bg-white p-8 rounded-3xl shadow-xl border border-emerald-50">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <span class="text-3xl">🧪</span> Laboratorio de Micro-Prácticas
+            </h2>
+            <p class="text-sm text-gray-500 mb-8">Si solo tienes 15 minutos, elige un área para practicar hoy mismo:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <button onclick="generateExperiment('comunicacion')" class="p-6 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-100 transition-all text-left">
+                    <p class="font-bold text-emerald-800">Comunicación</p>
+                    <p class="text-xs text-emerald-600 mt-2">Crear tablero de elecciones rápido.</p>
+                </button>
+                <button onclick="generateExperiment('transicion')" class="p-6 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-100 transition-all text-left">
+                    <p class="font-bold text-emerald-800">Transición</p>
+                    <p class="text-xs text-emerald-600 mt-2">Estructurar el cambio de clase.</p>
+                </button>
+                <button onclick="generateExperiment('conducta')" class="p-6 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-100 transition-all text-left">
+                    <p class="font-bold text-emerald-800">Conducta</p>
+                    <p class="text-xs text-emerald-600 mt-2">Historia social de 3 pasos.</p>
+                </button>
+            </div>
+
+            <div id="experiment-result" class="mt-8 hidden p-6 bg-emerald-900 text-white rounded-2xl animate-fade-in">
+                <h4 class="font-bold mb-2 flex items-center gap-2">
+                    <span>⚡</span> Tu Micro-Misión:
+                </h4>
+                <p id="experiment-text" class="text-sm text-emerald-100 italic"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function checkStep(day, step) {
+            console.log(`Paso ${step} del día ${day} marcado.`);
+        }
+
+        function nextDay(dayNumber) {
+            // Hide current
+            const current = document.querySelector('.step-card:not(.hidden)');
+            current.classList.add('hidden');
+            current.classList.remove('active');
+
+            // Show next
+            const next = document.getElementById('day-' + dayNumber);
+            next.classList.remove('hidden');
+            next.classList.add('active');
+
+            // Update sidebar indicator
+            const indicator = document.getElementById('p-' + (dayNumber - 1));
+            indicator.innerText = "✓";
+            indicator.classList.add('bg-emerald-500', 'text-white');
+            indicator.classList.remove('border-emerald-500');
+            
+            const nextIndicator = document.getElementById('p-' + dayNumber);
+            if(nextIndicator) {
+                nextIndicator.classList.add('border-emerald-500');
+                nextIndicator.classList.remove('border-emerald-200');
+                nextIndicator.nextElementSibling.classList.remove('text-gray-400');
+            }
+        }
+
+        function resetPlan() {
+            location.reload();
+        }
+
+        function generateExperiment(type) {
+            const res = document.getElementById('experiment-result');
+            const txt = document.getElementById('experiment-text');
+            res.classList.remove('hidden');
+
+            const missions = {
+                comunicacion: "Toma 4 fotos de objetos reales del salón (lápiz, baño, agua, libro) y pégalas en el pupitre del estudiante para que pueda señalar lo que necesita sin hablar.",
+                transicion: "Usa un temporizador visual (puedes buscar uno en YouTube de arena) y avísale al estudiante 5 minutos antes de que acabe la clase: 'En 5 minutos, guardamos libros'.",
+                conducta: "Dibuja un diagrama simple: (1) Sentarse - (2) Escuchar - (3) Pegatina de estrella. Muéstraselo antes de empezar la actividad grupal."
+            };
+
+            txt.innerText = missions[type];
+        }
+    </script>
+</body>
+</html>
